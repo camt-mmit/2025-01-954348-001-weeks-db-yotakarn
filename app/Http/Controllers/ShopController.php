@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Shop;
+use Illuminate\Viwe\Viwe;
 
 class ShopController extends Controller
 {
@@ -13,18 +14,18 @@ class ShopController extends Controller
             ->get();
 
         return view('shop.list', [
-            'shop' => $products,
+            'shop' => $shops,
         ]);
     }
 
-    function view(string $productCode): View
+    function view(string $shopCode): View
     {
-        $product = Product
-            ::where('code', $productCode)
+        $shops = Shop
+            ::where('code', $shopCode)
             ->firstOrFail();
 
         return view('shop.view', [
-            'shop' => $product,
+            'shop' => $shops,
         ]);
     }
 }
